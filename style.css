@@ -1,0 +1,1021 @@
+/* ==========================================================================
+   Museum Wayang R. Boediardjo - style.css
+   Palet: #5C3A21 (cokelat jati), #fcfaf2 (krem), #1a1a1a (teks), aksen emas
+
+   Daftar isi:
+   1. Variabel & reset
+   2. Tata letak umum (header, main, footer)
+   3. Komponen (tombol, kartu, panel, tabel, dsb.)
+   4. Responsif
+   5. Autentikasi anggota (Tugas 9)
+   6. Formulir input & validasi (Tugas 7)
+   ========================================================================== */
+
+
+/* 1. Variabel & reset
+   -------------------------------------------------------------------------- */
+:root {
+    --jati: #5C3A21;
+    --jati-gelap: #3e2716;
+    --krem: #fcfaf2;
+    --teks: #1a1a1a;
+    --emas: #C9A66B;
+    --garis: #e6dcc6;
+    --putih: #fff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--jati-gelap);
+    /* lapisan gelap tipis + foto latar museum */
+    background-image: linear-gradient(rgba(62, 39, 22, .30), rgba(62, 39, 22, .30)),
+                      url('images/background_museum.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--teks);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--jati);
+}
+
+
+/* 2. Tata letak umum
+   -------------------------------------------------------------------------- */
+
+/* Header */
+header {
+    background: var(--jati);
+    color: var(--krem);
+    border-bottom: 4px solid var(--emas);
+}
+
+.bar {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 14px 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header h1 {
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+}
+
+header h1 small {
+    display: block;
+    font-size: .7rem;
+    font-weight: normal;
+    color: var(--emas);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Navigasi */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+}
+
+nav a {
+    color: var(--krem);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: .95rem;
+    padding: 8px 14px;
+    border-radius: 20px;
+    transition: background .3s;
+}
+
+nav a:hover,
+nav a.aktif {
+    background: var(--jati-gelap);
+    color: var(--emas);
+}
+
+nav a.masuk,
+nav a.daftar {
+    background: var(--emas);
+    color: var(--jati-gelap);
+    border: 1px solid var(--emas);
+}
+
+nav a.masuk:hover,
+nav a.masuk.aktif,
+nav a.masuk:active,
+nav a.daftar:hover,
+nav a.daftar.aktif,
+nav a.daftar:active {
+    background: var(--jati-gelap);
+    color: var(--emas);
+    border: 1px solid var(--emas);
+}
+
+.salam {
+    color: var(--emas);
+    font-size: .9rem;
+    margin-right: 6px;
+}
+
+/* Konten utama (dimensi full melebar dengan jarak tepi proporsional) */
+main {
+    width: 100%;
+    max-width: 100%;
+    margin: 24px 0;
+    padding: 24px 36px;
+    background: transparent;
+    border-radius: 14px;
+    color: var(--krem);
+}
+
+/* Footer */
+footer {
+    background: var(--jati-gelap);
+    color: var(--krem);
+    margin-top: 40px;
+    border-top: 4px solid var(--emas);
+}
+
+footer .bar {
+    font-size: .85rem;
+    justify-content: center;
+    text-align: center;
+}
+
+
+/* 3. Komponen
+   -------------------------------------------------------------------------- */
+
+/* Hero & pencarian */
+.hero {
+    background: linear-gradient(135deg, rgba(92, 58, 33, .88) 0%, rgba(62, 39, 22, .88) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--krem);
+    border-radius: 14px;
+    padding: 44px 32px;
+    border-left: 8px solid var(--emas);
+}
+
+.hero h2 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    max-width: 620px;
+    margin-bottom: 20px;
+    color: #f1e8d3;
+}
+
+.cari {
+    display: flex;
+    gap: 8px;
+    max-width: 620px;
+    flex-wrap: wrap;
+}
+
+.cari input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.cari.terang {
+    max-width: none;
+    margin: 14px 0 6px;
+}
+
+.cari.terang input {
+    border: 1px solid var(--garis);
+    background: var(--putih);
+}
+
+.panel p + p {
+    margin-top: 10px;
+}
+
+/* Tombol */
+.btn {
+    display: inline-block;
+    background: var(--emas);
+    color: var(--jati-gelap);
+    font-weight: bold;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: .95rem;
+    transition: transform .2s, background .2s;
+}
+
+.btn:hover {
+    background: #dbb97d;
+    transform: translateY(-2px);
+}
+
+.btn.gelap {
+    background: var(--jati);
+    color: var(--krem);
+}
+
+.btn.gelap:hover {
+    background: var(--jati-gelap);
+}
+
+.btn.garis {
+    background: rgba(252, 250, 242, .75);
+    color: var(--jati-gelap);
+    border: 2px solid var(--jati);
+}
+
+.btn.garis:hover {
+    background: var(--jati);
+    color: var(--krem);
+}
+
+/* Judul bagian & teks langsung di atas background transparan */
+main > h2,
+h2.judul {
+    margin: 34px 0 14px;
+    color: var(--emas) !important;
+    font-size: 1.35rem;
+    border-bottom: 2px solid rgba(201, 166, 107, .55);
+    padding-bottom: 6px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .95);
+}
+
+main > .krumb,
+main > .krumb a,
+main > p {
+    color: var(--krem);
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .95);
+}
+
+/* Grid & kartu */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.dua {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.kartu {
+    background: rgba(255, 255, 255, .65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, .70);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .25);
+    color: var(--teks);
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.kartu:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(92, 58, 33, .16);
+}
+
+.kartu .isi {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.kartu h3 {
+    color: var(--jati-gelap);
+    font-size: 1.05rem;
+}
+
+.kartu p {
+    font-size: .9rem;
+}
+
+.kartu .btn {
+    margin-top: auto;
+    text-align: center;
+}
+
+/* Foto placeholder */
+.foto {
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--emas);
+    font-size: .8rem;
+    text-align: center;
+    padding: 10px;
+    background: radial-gradient(circle at 30% 30%, #8a5a36, var(--jati-gelap));
+}
+
+.foto svg {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 6px;
+}
+
+.foto.besar {
+    height: 380px;
+    border-radius: 12px;
+}
+
+/* Tag, panel, tabel */
+.tag {
+    display: inline-block;
+    font-size: .72rem;
+    background: var(--krem);
+    border: 1px solid var(--emas);
+    color: var(--jati);
+    padding: 2px 10px;
+    border-radius: 12px;
+    width: fit-content;
+}
+
+.panel {
+    background: rgba(255, 255, 255, .65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, .70);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .25);
+    color: var(--teks);
+}
+
+.panel h2,
+.panel h3 {
+    color: var(--jati-gelap);
+    margin-bottom: 8px;
+}
+
+.panel a:not(.btn) {
+    color: var(--jati-gelap);
+    font-weight: bold;
+}
+
+.panel code {
+    background: rgba(255, 255, 255, .75);
+    color: var(--jati-gelap);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px;
+    background: rgba(255, 255, 255, .65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 10px;
+    overflow: hidden;
+    color: var(--teks);
+}
+
+.panel table {
+    background: rgba(255, 255, 255, .45);
+    backdrop-filter: none;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(92, 58, 33, .25);
+    font-size: .93rem;
+}
+
+th {
+    width: 38%;
+    background: rgba(252, 250, 242, .75);
+    color: var(--jati-gelap);
+}
+
+/* Lain-lain */
+.krumb {
+    font-size: .85rem;
+    margin-bottom: 16px;
+}
+
+.aksi {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.filter span {
+    padding: 6px 14px;
+    border: 1px solid var(--jati);
+    border-radius: 20px;
+    font-size: .85rem;
+    color: var(--jati);
+}
+
+.filter span.on {
+    background: var(--jati);
+    color: var(--krem);
+}
+
+/* Kotak edukatif "Tahukah Kamu?" di detail koleksi */
+.info-edukatif {
+    margin-top: 16px;
+    padding: 16px 18px;
+    background: rgba(252, 250, 242, .85);
+    border-left: 5px solid var(--emas);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(62, 39, 22, .12);
+    color: var(--teks);
+}
+
+.info-edukatif h4 {
+    color: var(--jati-gelap);
+    font-size: .95rem;
+    font-weight: bold;
+    letter-spacing: .5px;
+    margin-bottom: 6px;
+}
+
+.info-edukatif p {
+    font-size: .93rem;
+    line-height: 1.65;
+    color: var(--teks);
+}
+
+
+/* 4. Responsif
+   -------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+    main {
+        margin: 12px 8px;
+        padding: 20px 14px;
+    }
+
+    .dua {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 28px 20px;
+    }
+
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+
+    .foto.besar {
+        height: 260px;
+    }
+}
+
+
+/* 5. Autentikasi anggota (Tugas 9)
+   -------------------------------------------------------------------------- */
+.form-wrap {
+    max-width: 460px;
+    margin: 10px auto;
+}
+
+.form-wrap h2 {
+    color: var(--jati);
+    margin-bottom: 4px;
+}
+
+.tab {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.tab a {
+    flex: 1;
+    text-align: center;
+    padding: 9px;
+    border: 1px solid var(--jati);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: .9rem;
+    color: var(--jati-gelap);
+    background: rgba(255, 255, 255, .70);
+}
+
+.tab a.on {
+    background: var(--jati);
+    color: var(--krem);
+}
+
+/* Pesan peringatan */
+.alert {
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: .93rem;
+    border-left: 6px solid;
+}
+
+.alert.ok {
+    background: #eef6e9;
+    border-color: #4f7a3a;
+    color: #25401a;
+}
+
+.alert.err {
+    background: #fbeeea;
+    border-color: #a8452c;
+    color: #5a1f10;
+}
+
+.alert.info {
+    background: #fbf3e0;
+    border-color: var(--emas);
+    color: var(--jati-gelap);
+}
+
+/* Lencana status keanggotaan */
+.lencana {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: .8rem;
+    font-weight: bold;
+}
+
+.lencana.aktif {
+    background: #4f7a3a;
+    color: #fff;
+}
+
+.lencana.kedaluwarsa {
+    background: #a8452c;
+    color: #fff;
+}
+
+
+/* 6. Formulir input & validasi (Tugas 7)
+   -------------------------------------------------------------------------- */
+
+/* 6.1 Tata letak dan kontrol dasar */
+.form-wrap.lebar {
+    max-width: 640px;
+}
+
+.field {
+    margin: 14px 0;
+}
+
+.field label {
+    display: block;
+    font-weight: bold;
+    color: var(--jati-gelap);
+    margin-bottom: 4px;
+    font-size: .9rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, .90);
+    color: var(--teks);
+}
+
+.field select,
+.field textarea {
+    font-family: inherit;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.field small,
+.panel small {
+    color: #2b1d12;
+}
+
+.wajib {
+    color: #a8452c;
+    font-weight: bold;
+}
+
+.alert ul {
+    margin: 6px 0 0 20px;
+}
+
+/* 6.2 Radio button & check box */
+fieldset.field {
+    border: none;
+    padding: 0;
+}
+
+fieldset.field legend {
+    font-weight: bold;
+    color: var(--jati-gelap);
+    margin-bottom: 6px;
+    font-size: .9rem;
+}
+
+.opsi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+.opsi label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal;
+    color: var(--teks);
+    font-size: .95rem;
+    margin: 0;
+    cursor: pointer;
+}
+
+.field .opsi input {
+    width: auto;
+    accent-color: var(--jati);
+}
+
+/* 6.3 Fokus bawaan */
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: 2px solid var(--emas);
+    border-color: var(--emas);
+}
+
+/* 6.4 Umpan balik visual validasi (Format Check) */
+
+/* Sedang diisi dan belum sesuai aturan: merah */
+.field input:focus:invalid,
+.field select:focus:invalid,
+.field textarea:focus:invalid {
+    border-color: #a8452c;
+    outline: 2px solid #a8452c;
+    background: #fbeeea;
+}
+
+/* Sedang diisi dan sudah sesuai aturan: hijau */
+.field input:focus:valid,
+.field select:focus:valid,
+.field textarea:focus:valid {
+    border-color: #4f7a3a;
+    outline: 2px solid #4f7a3a;
+    background: #eef6e9;
+}
+
+/* Sudah terisi tetapi salah, fokus berpindah: batas merah tetap.
+   Kolom tanggal, radio, dan checkbox dikecualikan karena tidak punya placeholder. */
+.field input:not([type="date"]):not([type="radio"]):not([type="checkbox"]):not(:focus):not(:placeholder-shown):invalid {
+    border-color: #a8452c;
+}
+
+/* Untuk browser yang mendukung :user-invalid (invalid setelah pengguna berinteraksi) */
+.field input:user-invalid,
+.field select:user-invalid,
+.field textarea:user-invalid {
+    border-color: #a8452c;
+}
+
+/* Grid 5 kartu menyamping khusus halaman Katalog */
+.grid.lima {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.grid.lima .foto {
+    height: 160px;
+}
+
+.grid.lima .isi {
+    padding: 14px;
+}
+
+.grid.lima h3 {
+    font-size: .98rem;
+}
+
+.grid.lima p {
+    font-size: .84rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.grid.lima .btn {
+    padding: 9px 10px;
+    font-size: .85rem;
+}
+
+/* Panel & Tombol Filter (Kategori & Tahun) di Katalog */
+.panel-filter {
+    display: none;
+    margin-top: 12px;
+    padding: 16px 18px;
+    background: rgba(255, 255, 255, .65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, .70);
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .25);
+}
+
+.panel-filter.buka {
+    display: block;
+}
+
+.kelompok-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.label-filter {
+    font-weight: bold;
+    font-size: .9rem;
+    color: var(--jati-gelap);
+    min-width: 72px;
+}
+
+.filter a {
+    padding: 6px 14px;
+    border: 1px solid var(--jati);
+    border-radius: 20px;
+    font-size: .85rem;
+    color: var(--jati-gelap);
+    background: rgba(252, 250, 242, .75);
+    text-decoration: none;
+    font-weight: bold;
+    transition: background .2s, color .2s;
+}
+
+.filter a:hover,
+.filter a.on {
+    background: var(--jati);
+    color: var(--krem);
+}
+
+/* Responsif untuk Grid 5 Kolom Katalog */
+@media (max-width: 1024px) {
+    .grid.lima {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    .grid.lima {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .grid.lima {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tombol aksi di tengah bawah katalog */
+.tengah-aksi {
+    display: flex;
+    justify-content: center;
+    margin-top: 26px;
+}
+
+/* Filter Dropdown Kategori & Tahun (Tema Kayu Jati & Emas Museum Wayang) */
+.panel-filter {
+    color: var(--jati-gelap) !important;
+    text-shadow: none !important;
+    background: rgba(252, 250, 242, .78) !important;
+    border: 1px solid rgba(201, 166, 107, .85) !important;
+    padding: 20px 24px !important;
+}
+
+.judul-panel-filter {
+    color: var(--jati-gelap) !important;
+    text-shadow: none !important;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(92, 58, 33, .25);
+}
+
+.baris-dropdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+.kolom-dropdown label {
+    display: block;
+    font-weight: bold;
+    font-size: .92rem;
+    color: var(--jati-gelap) !important;
+    text-shadow: none !important;
+    margin-bottom: 6px;
+}
+
+.kolom-dropdown select {
+    width: 100%;
+    padding: 12px 40px 12px 14px;
+    border: 2px solid var(--jati);
+    border-radius: 10px;
+    font-size: .95rem;
+    font-weight: bold;
+    font-family: inherit;
+    background-color: var(--krem);
+    color: var(--jati-gelap);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(62, 39, 22, .12);
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235C3A21' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+
+.kolom-dropdown select:hover {
+    border-color: var(--emas);
+    background-color: #fff;
+}
+
+.kolom-dropdown select:focus {
+    outline: none;
+    border-color: var(--emas);
+    box-shadow: 0 0 0 3px rgba(201, 166, 107, .45);
+}
+
+.kolom-dropdown select option {
+    background-color: var(--krem);
+    color: var(--jati-gelap);
+    font-weight: normal;
+    padding: 8px;
+}
+
+.aksi-filter-dropdown {
+    display: flex;
+    align-items: flex-end;
+}
+
+.aksi-filter-dropdown .btn {
+    padding: 13px 22px;
+    white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+    .baris-dropdown {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .aksi-filter-dropdown .btn {
+        width: 100%;
+    }
+}
+
+/* Penyesuaian Dimensi Gambar Koleksi (Proporsional & Utuh Tanpa Terpotong) */
+.foto {
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    padding: 8px;
+    display: block;
+    transition: transform .3s ease;
+}
+
+.kartu:hover .foto img {
+    transform: scale(1.04);
+}
+
+.grid.lima .foto {
+    height: 210px;
+}
+
+.foto.besar {
+    height: 420px;
+}
+
+.foto.besar img {
+    padding: 12px;
+}
+
+@media (max-width: 720px) {
+    .grid.lima .foto {
+        height: 185px;
+    }
+
+    .foto.besar {
+        height: 300px;
+    }
+}
+
+
+/* 7. Hak akses admin: tombol Edit / Hapus (Tugas 14)
+   -------------------------------------------------------------------------- */
+.aksi-admin {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+    align-items: stretch;
+}
+
+.aksi-admin form {
+    display: flex;
+    margin: 0;
+    width: 100%;
+}
+
+.aksi-admin .btn,
+.grid.lima .aksi-admin .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 36px;
+    margin-top: 0;
+    padding: 0 10px;
+    font-size: .84rem;
+    line-height: 1;
+    box-sizing: border-box;
+    border: 2px solid transparent;
+}
+
+.aksi-admin .btn.garis,
+.grid.lima .aksi-admin .btn.garis {
+    border-color: var(--jati);
+}
+
+.aksi-admin .btn.bahaya,
+.grid.lima .aksi-admin .btn.bahaya {
+    border-color: #a8452c;
+}
+
+.btn.bahaya {
+    background: #a8452c;
+    color: #fff;
+}
+
+.btn.bahaya:hover {
+    background: #8a3520;
+    border-color: #8a3520;
+}
+
+.aksi form {
+    margin: 0;
+}

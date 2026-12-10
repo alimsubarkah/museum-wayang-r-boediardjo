@@ -1,0 +1,51 @@
+[
+    {
+        "nama": "Alim Rahmad Subarkah",
+        "username": "alim",
+        "password": "$2y$10$5PK8PTj7XFefQnj5Ditay.1FmsG0rRzdGK7keoUzPl5ZcgZox3FSu",
+        "tanggal_daftar": "2026-09-01",
+        "masa_berlaku": "2027-09-01"
+    },
+    {
+        "nama": "Bagong Prasetyo",
+        "username": "bagong",
+        "password": "$2y$10$xPjAns9LrDVjdSUJJ.48g.5yTJu5T9rDsLRb2GqQokVmHKSniVqFK",
+        "tanggal_daftar": "2024-12-31",
+        "masa_berlaku": "2025-12-31"
+    },
+    {
+        "nama": "Ucup Putra",
+        "username": "ucup",
+        "password": "$2y$10$MsVojppOvnKTjrSFfMjLU.K72DXoI33t5\/7BT0ShQyJOmtgtt9vU.",
+        "tanggal_daftar": "2026-10-25",
+        "masa_berlaku": "2027-10-25"
+    },
+    {
+        "nama": "Farrel Dilan",
+        "username": "farrel",
+        "password": "$2y$10$hLT2StyTh4m6SE9fYGSPkOP\/rzgPXZiBHg0gC24cPImudwmPpZ0uq",
+        "tanggal_daftar": "2026-10-26",
+        "masa_berlaku": "2027-10-26"
+    },
+    {
+        "nama": "Danendra Hazel",
+        "username": "danen",
+        "password": "$2y$10$xQe1sG3DqvPE\/wNp87.tle15sPhoQ8Y8IUkGIeX5fuWxyjSWI\/Y\/W",
+        "tanggal_daftar": "2026-10-30",
+        "masa_berlaku": "2027-10-30"
+    },
+    {
+        "nama": "Iqbal Ramadhan",
+        "username": "iqbal",
+        "password": "$2y$10$suOIDMHxjHg\/iCLL.mP8..S7UIjA5fO9w06Zdpw7Smb3q61fSxDnO",
+        "tanggal_daftar": "2026-11-15",
+        "masa_berlaku": "2027-11-15"
+    },
+    {
+        "nama": "Alim Rahmad Subarkah",
+        "username": "subarkah",
+        "password": "$2y$10$Jpg1DdXvRTC0EjXEbg6N6.gHkFMHzCG0tq5Yq915Fk3lhw0yxuRIK",
+        "tanggal_daftar": "2026-11-22",
+        "masa_berlaku": "2027-11-22"
+    }
+]

@@ -1,0 +1,30 @@
+[
+    {
+        "nama": "Akbar Maulana",
+        "email": "akbar@gmail.com",
+        "telepon": "089677722750",
+        "tanggal_kunjungan": "2026-12-01",
+        "kategori": "pelajar",
+        "lembaga": "perguruan_tinggi",
+        "minat": [
+            "kulit",
+            "golek",
+            "batu"
+        ],
+        "keperluan": "Melakukan riset terkait wayang",
+        "diajukan_pada": "2026-11-29 22:52:53"
+    },
+    {
+        "nama": "Akbar Maulana",
+        "email": "akbar@gmail.com",
+        "telepon": "089677722750",
+        "tanggal_kunjungan": "2026-12-05",
+        "kategori": "pelajar",
+        "lembaga": "perguruan_tinggi",
+        "minat": [
+            "topeng"
+        ],
+        "keperluan": "Meriset topeng",
+        "diajukan_pada": "2026-11-29 22:54:51"
+    }
+]
